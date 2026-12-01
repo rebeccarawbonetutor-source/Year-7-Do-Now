@@ -369,7 +369,8 @@
   </div>
 </main>
 
-<div id="printArea"></div>
+<!-- Two copies per A4 side are built here at print time -->
+<div id="printArea" aria-hidden="true"></div>
 
 <script>
   /* ---------------- Question bank: 6 per lesson ---------------- */
@@ -530,16 +531,19 @@
     const pos = LESSON_ORDER.indexOf(current);
 
     const prevLesson = pos > 0 ? LESSON_ORDER[pos - 1] : null;
-    const earlierLessons = pos > 1 ? LESSON_ORDER.slice(0, pos - 1) : [];
+    const currentTermPrefix = current.split('-').slice(0, 2).join('-');
+    const prevTermPrefix = currentTermPrefix === '7-2' ? '7-1' : null;
 
     /* Box 1: the lesson immediately before this one (shuffled) */
     state.box1.questions = shuffle(prevLesson ? byLesson(prevLesson) : byLesson('Last Year'));
 
-    /* Box 2: everything taught before that (earlier terms, shuffled across all earlier lessons) */
+    /* Box 2: questions from last term only (falls back to Last Year during Term 1) */
+    const lastTermQuestions = prevTermPrefix
+      ? questionData.filter(q => q.lesson.startsWith(prevTermPrefix + '-'))
+      : [];
+
     state.box2.questions = shuffle(
-      earlierLessons.length
-        ? questionData.filter(q => earlierLessons.indexOf(q.lesson) !== -1)
-        : byLesson('Last Year')
+      lastTermQuestions.length ? lastTermQuestions : byLesson('Last Year')
     );
 
     /* Box 3: last year's religions and Humanism (shuffled across all traditions) */
