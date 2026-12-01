@@ -369,8 +369,7 @@
   </div>
 </main>
 
-<!-- Two copies per A4 side are built here at print time -->
-<div id="printArea" aria-hidden="true"></div>
+<div id="printArea"></div>
 
 <script>
   /* ---------------- Question bank: 6 per lesson ---------------- */
@@ -654,7 +653,7 @@
 
   function updateTimerDisplay() {
     const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-    const s = String(timeLeft % 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
     document.getElementById('timerDisplay').textContent = m + ':' + s;
   }
 
