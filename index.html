@@ -1,695 +1,1281 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do Now</title>
-<style>
-  * { box-sizing: border-box; }
-  html { font-size: 17px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Year 7 Do Now</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
 
-  body {
-    font-family: "Century Gothic", "CenturyGothic", "AppleGothic", sans-serif;
-    margin: 0;
-    background: #FDFBF7;
-    color: #1c1917;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    font-size: 1.05rem;
-    line-height: 1.5;
-  }
+      /* Page and surfaces (Haven calm palette) */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #e8ecea;
 
-  /* ---------- Screen header ---------- */
-  header {
-    background: #ffffff;
-    border-bottom: 1px solid #e7e5e4;
-    padding: 18px 28px;
-  }
-  .header-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .controls { display: flex; flex-direction: column; gap: 12px; }
-  .control-box {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: #faf9f7;
-    border: 1px solid #d6d3d1;
-    border-radius: 14px;
-    padding: 10px 16px;
-  }
-  .control-box label {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #44403c;
-    white-space: nowrap;
-  }
-  select {
-    font-family: inherit;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #1c1917;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-  }
-  #timerDisplay {
-    font-size: 2rem;
-    font-weight: 700;
-    min-width: 118px;
-    text-align: center;
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .btn {
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 0.95rem;
-    border-radius: 12px;
-    border: 1px solid #d6d3d1;
-    background: #f5f4f2;
-    color: #1c1917;
-    padding: 9px 15px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .btn:hover { background: #e7e5e4; }
-  .btn:focus-visible, select:focus-visible { outline: 3px solid #78716c; outline-offset: 2px; }
-  .timer-buttons { display: flex; gap: 10px; }
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #525a5e;
 
-  h1 {
-    font-size: clamp(2.2rem, 4vw, 3rem);
-    font-weight: 700;
-    margin: 0;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  #dateDisplay {
-    font-size: 1.3rem;
-    font-weight: 700;
-    background: #faf9f7;
-    border: 1px solid #d6d3d1;
-    border-radius: 14px;
-    padding: 10px 18px;
-    white-space: nowrap;
-  }
+      /* Rules */
+      --outline: #c5cdca;
+      --outline-variant: #dce2df;
 
-  /* ---------- Screen cards ---------- */
-  main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 32px 24px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    width: 100%;
-  }
-  @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr; }
-    main { padding: 20px 16px; }
-    header { padding: 16px; }
-  }
+      /* Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e8eff3;
+      --on-primary-container: #273d4c;
+      --secondary: #436148;
+      --secondary-container: #ebf2ec;
+      --on-secondary-container: #2c4330;
+      --tertiary: #5f7c63;
+      --clay: #8a5035;
+      --clay-container: #f5ede8;
+      --on-clay-container: #5c321f;
+      --error: #a63d32;
+      --on-error: #ffffff;
 
-  .card {
-    background: #ffffff;
-    border: 2px solid #1c1917;
-    border-radius: 18px;
-    padding: 24px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 400px;
-  }
-  .card-1 { border-color: #047857; }
-  .card-2 { border-color: #b45309; }
-  .card-3 { border-color: #0369a1; }
+      /* Semantic & focus */
+      --positive: #436148;
+      --warning: #8a5035;
+      --focus: #3c5a6e;
 
-  .card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .card h2 { font-size: 1.35rem; font-weight: 700; margin: 0; line-height: 1.25; }
-  .card-1 h2 { color: #065f46; }
-  .card-2 h2 { color: #92400e; }
-  .card-3 h2 { color: #075985; }
+      /* Print tokens */
+      --print-ink: #000000;
+      --print-bg: #ffffff;
+      --print-cut: #8c9490;
 
-  .btn-new {
-    font-size: 0.9rem;
-    font-weight: 700;
-    padding: 7px 12px;
-    border-radius: 10px;
-    border: 1px solid currentColor;
-    background: #ffffff;
-    cursor: pointer;
-    font-family: inherit;
-    white-space: nowrap;
-  }
-  .card-1 .btn-new { color: #047857; }
-  .card-2 .btn-new { color: #b45309; }
-  .card-3 .btn-new { color: #0369a1; }
-  .btn-new:hover { background: #f5f4f2; }
+      /* Typography */
+      --font-headline: "Century Gothic", "CenturyGothic", "AppleGothic", "Outfit", sans-serif;
+      --font-body: "Century Gothic", "CenturyGothic", "AppleGothic", "Outfit", sans-serif;
+      --font-label: "Century Gothic", "CenturyGothic", "AppleGothic", "Outfit", sans-serif;
 
-  .q {
-    font-size: 1.22rem;
-    font-weight: 700;
-    line-height: 1.45;
-    margin: 0;
-  }
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --label-size: 0.875rem;
 
-  .answer-box {
-    display: none;
-    margin-top: 16px;
-    border-radius: 14px;
-    padding: 15px 18px;
-    border: 1px solid #d6d3d1;
-    background: #faf9f7;
-  }
-  .answer-box.show { display: block; }
-  .answer-label {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
-    color: #57534e;
-  }
-  .a { font-size: 1.05rem; margin: 0; line-height: 1.5; }
+      /* Shape & effects */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
 
-  .reveal-row { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e7e5e4; }
-  .btn-reveal {
-    width: 100%;
-    font-family: inherit;
-    font-size: 1.02rem;
-    font-weight: 700;
-    padding: 14px;
-    border-radius: 14px;
-    background: #ffffff;
-    border: 2px solid;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .card-1 .btn-reveal { color: #065f46; border-color: #047857; }
-  .card-2 .btn-reveal { color: #92400e; border-color: #b45309; }
-  .card-3 .btn-reveal { color: #075985; border-color: #0369a1; }
-  .card-1 .btn-reveal:hover { background: #ecfdf5; }
-  .card-2 .btn-reveal:hover { background: #fffbeb; }
-  .card-3 .btn-reveal:hover { background: #f0f9ff; }
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
 
-  /* ---------- Print-only area (hidden on screen) ---------- */
-  #printArea { display: none; }
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
 
-  /* Two identical copies per A4 side, one above the other.
-     The generous page margin keeps every box clear of the printer's
-     unprintable edge, so nothing gets clipped. */
-  @media print {
-    @page { size: A4 portrait; margin: 14mm 12mm; }
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     html, body {
-      background: #ffffff !important;
-      color: #000000 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      min-height: 0 !important;
-      display: block !important;
-      font-size: 11pt;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
     }
 
-    header, main { display: none !important; }
-    #printArea { display: block !important; }
-
-    .psheet {
-      height: 125mm;
+    body {
+      font-family: var(--font-body);
+      background-color: var(--background);
+      color: var(--on-surface);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      page-break-inside: avoid;
-      break-inside: avoid;
-      page-break-after: avoid;
-      break-after: avoid;
+      font-size: var(--body-size);
+      line-height: 1.5;
     }
-    .psheet + .psheet { margin-top: 12mm; }
 
-    .phead {
+    button, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* ---------- Screen header ---------- */
+    header {
+      position: static !important;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .title-block {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .date-pill {
+      font-family: var(--font-label);
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      white-space: nowrap;
+    }
+
+    .controls-bar {
       display: flex;
       align-items: flex-end;
-      justify-content: space-between;
-      border-bottom: 2px solid #000000;
-      padding-bottom: 1.5mm;
-      margin-bottom: 2.5mm;
-    }
-    .phead h1 { font-size: 13pt; font-weight: 700; margin: 0; line-height: 1; }
-    .phead .pdate { font-size: 9pt; font-weight: 700; }
-
-    .pboxes {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4mm;
-      flex: 1;
-      min-height: 0;
+      gap: var(--space-md);
+      flex-wrap: wrap;
     }
 
-    .pcard {
-      border: 1.5px solid #000000;
-      padding: 3mm;
+    .field-group {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      gap: var(--space-xs);
     }
-    .pcard h2 { font-size: 10pt; font-weight: 700; margin: 0 0 1.5mm; line-height: 1.2; }
-    .pcard .pq { font-size: 10pt; font-weight: 700; line-height: 1.35; margin: 0; }
-    .pwrite { flex: 1; border-top: 1px solid #000000; margin-top: 2.5mm; }
-  }
-</style>
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.015em;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    select {
+      appearance: none;
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 700;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    select:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: var(--space-sm);
+      pointer-events: none;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .timer-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+    }
+
+    .timer-readout {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      min-width: 78px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      padding: 0 var(--space-xs);
+    }
+
+    .timer-readout.is-done {
+      color: var(--secondary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .timer-group .btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* ---------- Main cards ---------- */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      align-items: stretch;
+    }
+
+    .page-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+      display: flex;
+    }
+
+    .card {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 410px;
+      gap: var(--space-lg);
+    }
+
+    .card-1 {
+      border-color: var(--secondary);
+    }
+
+    .card-2 {
+      border-color: var(--clay);
+    }
+
+    .card-3 {
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .card h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .card-1 h2 { color: var(--secondary); }
+    .card-2 h2 { color: var(--clay); }
+    .card-3 h2 { color: var(--primary); }
+
+    .btn-new {
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .card-1 .btn-new { color: var(--secondary); border-color: var(--secondary); }
+    .card-2 .btn-new { color: var(--clay); border-color: var(--clay); }
+    .card-3 .btn-new { color: var(--primary); border-color: var(--primary); }
+
+    .card-1 .btn-new:hover { background-color: var(--secondary-container); }
+    .card-2 .btn-new:hover { background-color: var(--clay-container); }
+    .card-3 .btn-new:hover { background-color: var(--primary-container); }
+
+    .q {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .answer-box {
+      display: none;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--hairline);
+      background-color: var(--background);
+    }
+
+    .card-1 .answer-box {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .card-2 .answer-box {
+      background-color: var(--clay-container);
+      color: var(--on-clay-container);
+    }
+
+    .card-3 .answer-box {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .answer-box.show {
+      display: block;
+    }
+
+    .answer-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      letter-spacing: 0.02em;
+    }
+
+    .a {
+      font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .reveal-row {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .btn-reveal {
+      width: 100%;
+      min-height: 48px;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .card-1 .btn-reveal { color: var(--secondary); border-color: var(--secondary); }
+    .card-2 .btn-reveal { color: var(--clay); border-color: var(--clay); }
+    .card-3 .btn-reveal { color: var(--primary); border-color: var(--primary); }
+
+    .card-1 .btn-reveal:hover { background-color: var(--secondary-container); }
+    .card-2 .btn-reveal:hover { background-color: var(--clay-container); }
+    .card-3 .btn-reveal:hover { background-color: var(--primary-container); }
+
+    @container (max-width: 300px) {
+      .card-head {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 280px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: var(--space-md);
+      }
+
+      main {
+        padding: var(--space-md);
+      }
+
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls-bar {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ---------- Print-only area (hidden on screen) ---------- */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm;
+      }
+
+      html, body {
+        background: var(--print-bg) !important;
+        color: var(--print-ink) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        display: block !important;
+        font-size: 11pt;
+      }
+
+      header, main {
+        display: none !important;
+      }
+
+      #printArea {
+        display: block !important;
+      }
+
+      .psheet {
+        height: 122mm;
+        display: flex;
+        flex-direction: column;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      .psheet + .psheet {
+        margin-top: 8mm;
+        padding-top: 8mm;
+        border-top: 1px dashed var(--print-cut);
+      }
+
+      .phead {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        border-bottom: 2px solid var(--print-ink);
+        padding-bottom: 1.5mm;
+        margin-bottom: 3mm;
+      }
+
+      .phead h1 {
+        font-size: 14pt;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1;
+        color: var(--print-ink);
+      }
+
+      .phead .pdate {
+        font-size: 9.5pt;
+        font-weight: 700;
+        color: var(--print-ink);
+      }
+
+      .pboxes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4mm;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .pcard {
+        border: 1.5px solid var(--print-ink);
+        padding: 3mm;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .pcard h2 {
+        font-size: 10pt;
+        font-weight: 700;
+        margin: 0 0 1.5mm;
+        line-height: 1.2;
+        color: var(--print-ink);
+      }
+
+      .pcard .pq {
+        font-size: 9.5pt;
+        font-weight: 700;
+        line-height: 1.35;
+        margin: 0;
+        color: var(--print-ink);
+      }
+
+      .pwrite {
+        flex: 1;
+        border-top: 1px solid var(--print-ink);
+        margin-top: 2.5mm;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <div class="controls">
-      <div class="control-box">
-        <label for="currentLessonSelect">Current lesson:</label>
-        <select id="currentLessonSelect" onchange="initBoxes()">
-          <option value="7-1-1">Lesson 7-1-1</option>
-          <option value="7-1-2">Lesson 7-1-2</option>
-          <option value="7-1-3">Lesson 7-1-3</option>
-          <option value="7-1-4">Lesson 7-1-4</option>
-          <option value="7-1-5">Lesson 7-1-5</option>
-          <option value="7-1-6">Lesson 7-1-6</option>
-          <option value="7-2-1">Lesson 7-2-1</option>
-          <option value="7-2-2">Lesson 7-2-2</option>
-          <option value="7-2-3">Lesson 7-2-3</option>
-          <option value="7-2-4">Lesson 7-2-4</option>
-        </select>
+  <header>
+    <div class="header-inner">
+      <div class="title-block">
+        <h1>Do Now</h1>
+        <div class="date-pill" id="dateDisplay"></div>
       </div>
-      <div class="control-box">
-        <span id="timerDisplay">05:00</span>
-        <div class="timer-buttons">
-          <button class="btn" onclick="startTimer()">Start</button>
-          <button class="btn" onclick="resetTimer()">Reset</button>
+
+      <div class="controls-bar">
+        <div class="field-group">
+          <label class="field-label" for="lessonSelect">Current lesson</label>
+          <div class="select-wrap">
+            <select id="lessonSelect" onchange="onLessonChange(this.value)">
+              <option value="7-1-1">7-1-1</option>
+              <option value="7-1-2">7-1-2</option>
+              <option value="7-1-3">7-1-3</option>
+              <option value="7-1-4">7-1-4</option>
+              <option value="7-1-5">7-1-5</option>
+              <option value="7-1-6">7-1-6</option>
+              <option value="7-1-7">7-1-7</option>
+              <option value="7-2-1">7-2-1</option>
+              <option value="7-2-2">7-2-2</option>
+              <option value="7-2-3">7-2-3</option>
+              <option value="7-2-4" selected>7-2-4</option>
+              <option value="7-2-5">7-2-5</option>
+              <option value="7-2-6">7-2-6</option>
+              <option value="7-2-7">7-2-7</option>
+              <option value="7-3-1">7-3-1</option>
+              <option value="7-3-2">7-3-2</option>
+              <option value="7-3-3">7-3-3</option>
+              <option value="7-3-4">7-3-4</option>
+              <option value="7-3-5">7-3-5</option>
+              <option value="7-3-6">7-3-6</option>
+              <option value="7-3-7">7-3-7</option>
+              <option value="7-4-1">7-4-1</option>
+              <option value="7-4-2">7-4-2</option>
+              <option value="7-4-3">7-4-3</option>
+              <option value="7-4-5">7-4-5</option>
+              <option value="7-4-6">7-4-6</option>
+              <option value="7-4-7">7-4-7</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
         </div>
+
+        <div class="field-group">
+          <span class="field-label">Timer</span>
+          <div class="timer-group">
+            <span class="timer-readout" id="timerDisplay" aria-live="polite">05:00</span>
+            <button type="button" class="btn btn-primary" id="btnStartTimer" onclick="toggleTimer()">Start</button>
+            <button type="button" class="btn" id="btnResetTimer" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn" onclick="printHandout()">Print handout</button>
       </div>
     </div>
+  </header>
 
-    <h1>Do Now</h1>
+  <main>
+    <div class="page-grid">
+      <div class="card-wrapper">
+        <section class="card card-1" aria-labelledby="heading-box1">
+          <div class="card-top">
+            <div class="card-head">
+              <h2 id="heading-box1">1. Last lesson</h2>
+              <button type="button" class="btn-new" onclick="nextQuestion('box1')">New question</button>
+            </div>
+            <p class="q" id="q-box1"></p>
+            <div class="answer-box" id="ans-container-box1">
+              <span class="answer-label">Answer</span>
+              <p class="a" id="a-box1"></p>
+            </div>
+          </div>
+          <div class="reveal-row">
+            <button type="button" class="btn-reveal" id="btn-reveal-box1" onclick="toggleAnswer('box1')">Reveal answer</button>
+          </div>
+        </section>
+      </div>
 
-    <div id="dateDisplay"></div>
-  </div>
-</header>
+      <div class="card-wrapper">
+        <section class="card card-2" aria-labelledby="heading-box2">
+          <div class="card-top">
+            <div class="card-head">
+              <h2 id="heading-box2">2. Last term</h2>
+              <button type="button" class="btn-new" onclick="nextQuestion('box2')">New question</button>
+            </div>
+            <p class="q" id="q-box2"></p>
+            <div class="answer-box" id="ans-container-box2">
+              <span class="answer-label">Answer</span>
+              <p class="a" id="a-box2"></p>
+            </div>
+          </div>
+          <div class="reveal-row">
+            <button type="button" class="btn-reveal" id="btn-reveal-box2" onclick="toggleAnswer('box2')">Reveal answer</button>
+          </div>
+        </section>
+      </div>
 
-<main>
-  <div class="grid">
+      <div class="card-wrapper">
+        <section class="card card-3" aria-labelledby="heading-box3">
+          <div class="card-top">
+            <div class="card-head">
+              <h2 id="heading-box3">3. Last year</h2>
+              <button type="button" class="btn-new" onclick="nextQuestion('box3')">New question</button>
+            </div>
+            <p class="q" id="q-box3"></p>
+            <div class="answer-box" id="ans-container-box3">
+              <span class="answer-label">Answer</span>
+              <p class="a" id="a-box3"></p>
+            </div>
+          </div>
+          <div class="reveal-row">
+            <button type="button" class="btn-reveal" id="btn-reveal-box3" onclick="toggleAnswer('box3')">Reveal answer</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
 
-    <div class="card card-1">
-      <div>
-        <div class="card-head">
+  <section id="printArea" aria-hidden="true">
+    <div class="psheet">
+      <div class="phead">
+        <h1>Do Now</h1>
+        <span class="pdate" id="pdate-1"></span>
+      </div>
+      <div class="pboxes">
+        <div class="pcard">
           <h2>1. Last lesson</h2>
-          <button class="btn-new" onclick="nextQuestion('box1')">New question</button>
+          <p class="pq" id="pq-1-box1"></p>
+          <div class="pwrite"></div>
         </div>
-        <p class="q" id="q-box1">Loading question...</p>
-        <div class="answer-box" id="ans-container-box1">
-          <span class="answer-label">Answer</span>
-          <p class="a" id="a-box1"></p>
-        </div>
-      </div>
-      <div class="reveal-row">
-        <button class="btn-reveal" id="btn-reveal-box1" onclick="toggleAnswer('box1')">Reveal answer</button>
-      </div>
-    </div>
-
-    <div class="card card-2">
-      <div>
-        <div class="card-head">
+        <div class="pcard">
           <h2>2. Last term</h2>
-          <button class="btn-new" onclick="nextQuestion('box2')">New question</button>
+          <p class="pq" id="pq-1-box2"></p>
+          <div class="pwrite"></div>
         </div>
-        <p class="q" id="q-box2">Loading question...</p>
-        <div class="answer-box" id="ans-container-box2">
-          <span class="answer-label">Answer</span>
-          <p class="a" id="a-box2"></p>
-        </div>
-      </div>
-      <div class="reveal-row">
-        <button class="btn-reveal" id="btn-reveal-box2" onclick="toggleAnswer('box2')">Reveal answer</button>
-      </div>
-    </div>
-
-    <div class="card card-3">
-      <div>
-        <div class="card-head">
+        <div class="pcard">
           <h2>3. Last year</h2>
-          <button class="btn-new" onclick="nextQuestion('box3')">New question</button>
+          <p class="pq" id="pq-1-box3"></p>
+          <div class="pwrite"></div>
         </div>
-        <p class="q" id="q-box3">Loading question...</p>
-        <div class="answer-box" id="ans-container-box3">
-          <span class="answer-label">Answer</span>
-          <p class="a" id="a-box3"></p>
-        </div>
-      </div>
-      <div class="reveal-row">
-        <button class="btn-reveal" id="btn-reveal-box3" onclick="toggleAnswer('box3')">Reveal answer</button>
       </div>
     </div>
 
-  </div>
-</main>
+    <div class="psheet">
+      <div class="phead">
+        <h1>Do Now</h1>
+        <span class="pdate" id="pdate-2"></span>
+      </div>
+      <div class="pboxes">
+        <div class="pcard">
+          <h2>1. Last lesson</h2>
+          <p class="pq" id="pq-2-box1"></p>
+          <div class="pwrite"></div>
+        </div>
+        <div class="pcard">
+          <h2>2. Last term</h2>
+          <p class="pq" id="pq-2-box2"></p>
+          <div class="pwrite"></div>
+        </div>
+        <div class="pcard">
+          <h2>3. Last year</h2>
+          <p class="pq" id="pq-2-box3"></p>
+          <div class="pwrite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- Two copies per A4 side are built here at print time -->
-<div id="printArea" aria-hidden="true"></div>
+  <api-shim></api-shim>
 
-<script>
-  /* ---------------- Question bank: 6 per lesson ---------------- */
-  const questionData = [
-    /* --- Lesson 7-1-1: Worldviews --- */
-    { lesson: "7-1-1", q: "What is a worldview?", a: "The way a person thinks about and makes sense of the world." },
-    { lesson: "7-1-1", q: "What are ultimate questions?", a: "Big questions about meaning, purpose and reality." },
-    { lesson: "7-1-1", q: "What is animism?", a: "The belief that things in nature, such as animals, trees and rivers, have spirits." },
-    { lesson: "7-1-1", q: "What is polytheism?", a: "The belief in many gods." },
-    { lesson: "7-1-1", q: "What is monotheism?", a: "The belief in only one God." },
-    { lesson: "7-1-1", q: "What is atheism?", a: "The belief that there are no gods." },
+  <script>
+    var LESSON_ORDER = [
+      `7-1-1`, `7-1-2`, `7-1-3`, `7-1-4`, `7-1-5`, `7-1-6`, `7-1-7`,
+      `7-2-1`, `7-2-2`, `7-2-3`, `7-2-4`, `7-2-5`, `7-2-6`, `7-2-7`,
+      `7-3-1`, `7-3-2`, `7-3-3`, `7-3-4`, `7-3-5`, `7-3-6`, `7-3-7`,
+      `7-4-1`, `7-4-2`, `7-4-3`, `7-4-5`, `7-4-6`, `7-4-7`
+    ];
 
-    /* --- Lesson 7-1-2: Belief and knowledge --- */
-    { lesson: "7-1-2", q: "What is a belief?", a: "Something a person feels certain is true." },
-    { lesson: "7-1-2", q: "What does it mean to say a belief is justified?", a: "The person can explain why they think it is true." },
-    { lesson: "7-1-2", q: "What is philosophy?", a: "The 'love of wisdom': thinking carefully about big questions." },
-    { lesson: "7-1-2", q: "What did Socrates mean by 'the unexamined life'?", a: "A life in which someone accepts ideas without ever questioning them." },
-    { lesson: "7-1-2", q: "What is Socratic questioning?", a: "Asking careful follow-up questions to test what someone claims to know." },
-    { lesson: "7-1-2", q: "What is an assumption?", a: "Something we accept as true without checking it." },
+    var LAST_YEAR_POOL = [
+      // Christianity (5)
+      { q: `What holy book do Christians read?`, a: `The Bible.` },
+      { q: `Who do Christians believe is the Son of God?`, a: `Jesus.` },
+      { q: `What building do Christians usually visit for worship?`, a: `A church.` },
+      { q: `Which symbol reminds Christians of Jesus dying and rising again?`, a: `The cross.` },
+      { q: `Which Christian festival celebrates the birth of Jesus?`, a: `Christmas.` },
 
-    /* --- Lesson 7-1-3: Plato --- */
-    { lesson: "7-1-3", q: "What did Plato think about our senses, such as sight and touch?", a: "They can trick us, so they cannot give us true knowledge." },
-    { lesson: "7-1-3", q: "In Plato's Allegory of the Cave, what do the shadows on the wall stand for?", a: "A fake reality that is not the whole truth." },
-    { lesson: "7-1-3", q: "In the allegory, what happens when a prisoner leaves the cave?", a: "They see the real world and realise the shadows were not real." },
-    { lesson: "7-1-3", q: "According to Plato, how do we find true reality instead of using our eyes?", a: "By using our reason and thinking deeply." },
-    { lesson: "7-1-3", q: "According to Plato, why can we recognise things like beauty and fairness?", a: "Because our minds already hold perfect ideas of them." },
-    { lesson: "7-1-3", q: "According to Plato, how do we know what a dog is when we see one?", a: "Because our minds hold the perfect, unchanging idea of a dog." },
+      // Islam (5)
+      { q: `What is the holy book of Islam called?`, a: `The Qur’an.` },
+      { q: `What is the Arabic word for God used by Muslims?`, a: `Allah.` },
+      { q: `What building do Muslims go to for prayer?`, a: `A mosque.` },
+      { q: `Who is the final prophet in Islam?`, a: `Prophet Muhammad.` },
+      { q: `How many Pillars of Islam are there?`, a: `Five (the Five Pillars of Islam).` },
 
-    /* --- Lesson 7-1-4: Aristotle --- */
-    { lesson: "7-1-4", q: "Which philosopher said we gain true knowledge by using our senses to observe the world?", a: "Aristotle." },
-    { lesson: "7-1-4", q: "According to Aristotle, can we trust our senses?", a: "Yes, because they give us true information about the physical world." },
-    { lesson: "7-1-4", q: "What did Aristotle call using more than one sense to check what is real?", a: "Common sense." },
-    { lesson: "7-1-4", q: "A straw looks bent in water. What should you do to check, according to Aristotle?", a: "Use another sense, such as touching it with your fingers." },
-    { lesson: "7-1-4", q: "According to Aristotle, why does a straw look bent in water?", a: "Our eyes report the light accurately, but our mind jumps to a false conclusion." },
-    { lesson: "7-1-4", q: "Plato trusted reason. What did Aristotle trust instead?", a: "Our senses and what we can observe in the natural world." },
+      // Hinduism (5)
+      { q: `What is the Hindu festival of lights called?`, a: `Diwali.` },
+      { q: `What building do many Hindus visit to worship?`, a: `A mandir (or Hindu temple).` },
+      { q: `What do Hindus believe happens to a person’s soul after death?`, a: `Reincarnation (it is reborn into a new body).` },
+      { q: `What is the word for good or bad actions affecting what happens next?`, a: `Karma.` },
+      { q: `Which river in India is sacred to Hindus?`, a: `The River Ganges.` },
 
-    /* --- Lesson 7-1-5: Using these ideas to answer ultimate questions --- */
-    { lesson: "7-1-5", q: "Why did Socrates keep asking people questions about their beliefs?", a: "To help them see that their beliefs were built on unexamined assumptions." },
-    { lesson: "7-1-5", q: "How did Socrates challenge someone who said a god made the universe?", a: "By asking them what they meant by 'god' and how they could prove it." },
-    { lesson: "7-1-5", q: "What did Socrates think most people acted from when they repeated ideas they did not understand?", a: "Ignorance." },
-    { lesson: "7-1-5", q: "According to Plato, how should we investigate ultimate questions?", a: "By using reason to look beyond the physical world." },
-    { lesson: "7-1-5", q: "According to Aristotle, how should we support a worldview?", a: "By looking at the natural world and using observable evidence." },
-    { lesson: "7-1-5", q: "What is evidence?", a: "Information we can check to work out whether something is true." },
+      // Buddhism (5)
+      { q: `Who started Buddhism after reaching enlightenment?`, a: `Siddhartha Gautama (the Buddha).` },
+      { q: `What does the word “Buddha” mean?`, a: `The awakened one (or enlightened one).` },
+      { q: `What calm practice do Buddhists use to focus their minds?`, a: `Meditation.` },
+      { q: `What do the Four Noble Truths teach about?`, a: `Why people suffer and how to stop suffering.` },
+      { q: `Which flower is a symbol of purity and enlightenment in Buddhism?`, a: `The lotus flower.` },
 
-    /* --- Lesson 7-1-6: Pulling the unit together --- */
-    { lesson: "7-1-6", q: "According to Socrates, what is the first step to answering ultimate questions?", a: "Examine your life and question your beliefs instead of just accepting them." },
-    { lesson: "7-1-6", q: "What did Socrates think we should do with the beliefs we already hold?", a: "Test them by asking questions about them." },
-    { lesson: "7-1-6", q: "According to Plato, what should we use instead of our senses to answer ultimate questions?", a: "Our reason, thinking deeply to find the truth within us." },
-    { lesson: "7-1-6", q: "What did Plato say about how reliable our senses are?", a: "They are an unreliable source of truth." },
-    { lesson: "7-1-6", q: "According to Aristotle, how should we answer ultimate questions about the world?", a: "By using our senses to gain true knowledge." },
-    { lesson: "7-1-6", q: "What method did Aristotle say we should rely on?", a: "Observing the natural world using our senses." },
+      // Sikhism (5)
+      { q: `Who was the first Guru who founded Sikhism?`, a: `Guru Nanak.` },
+      { q: `What is the holy book of Sikhism called?`, a: `The Guru Granth Sahib.` },
+      { q: `What is a Sikh place of worship called?`, a: `A gurdwara.` },
+      { q: `What is the free community kitchen in a gurdwara called?`, a: `The langar.` },
+      { q: `What does the Sikh word “sewa” mean?`, a: `Selfless service (helping others without expecting a reward).` },
 
-    /* --- Lesson 7-2-1: What is a worldview? --- */
-    { lesson: "7-2-1", q: "What is a worldview?", a: "The 'lens' through which a person looks at the world. It shapes what they believe and how they choose to live." },
-    { lesson: "7-2-1", q: "Why is a worldview compared to a lens?", a: "Because it shapes how we see everything around us and helps us make sense of our lives." },
-    { lesson: "7-2-1", q: "Give two things that can shape a person's worldview.", a: "Any two of: their upbringing, family traditions, religion, or the surroundings they grow up in." },
-    { lesson: "7-2-1", q: "What does the phrase 'nobody stands nowhere' mean?", a: "Everyone has a worldview, and nobody looks at life from a neutral position." },
-    { lesson: "7-2-1", q: "What are the 'roots' of a worldview?", a: "The deeper things underneath it, such as upbringing, family background, beliefs and surroundings." },
-    { lesson: "7-2-1", q: "What are the 'leaves' of a worldview?", a: "The visible parts other people can see: actions, daily decisions, reactions and chosen groups." },
+      // Judaism (5)
+      { q: `What is the Jewish holy book (the first five books) called?`, a: `The Torah.` },
+      { q: `What building do Jewish people go to for worship and study?`, a: `A synagogue.` },
+      { q: `What is the weekly day of rest in Judaism called?`, a: `Shabbat.` },
+      { q: `Which star is a well-known symbol of Judaism?`, a: `The Star of David.` },
+      { q: `Who led the Jewish people out of slavery in Egypt?`, a: `Moses.` },
 
-    /* --- Lesson 7-2-2: How diverse are worldviews? --- */     
-    { lesson: "7-2-2", q: "What is an organised worldview?", a: "A shared set of religious or non-religious beliefs and practices." },
-    { lesson: "7-2-2", q: "What is a personal worldview?", a: "An individual's unique way of seeing and living in the world." },
-    { lesson: "7-2-2", q: "How do organised worldviews fit into people's lives?", a: "They vary in importance, and some people do not follow one at all." },
-    { lesson: "7-2-2", q: "What is a census?", a: "A UK survey every 10 years used to plan public services." },
-    { lesson: "7-2-2", q: "How did 'no religion' change in England and Wales between 2011 and 2021?", a: "It grew to become the second-largest group." },
-    { lesson: "7-2-2", q: "Are most people in the UK and the world religious?", a: "Yes, though a higher share of people are religious globally than in the UK." },
+      // Humanism (5)
+      { q: `Do Humanists believe in a god?`, a: `No. Humanists do not believe in a god.` },
+      { q: `What do Humanists use to decide what is true about the world?`, a: `Science, reason, and evidence.` },
+      { q: `What symbol is used to represent Humanism?`, a: `The Happy Human.` },
+      { q: `What does the Golden Rule say?`, a: `Treat other people the way you would like to be treated.` },
+      { q: `How do Humanists believe we should live this life?`, a: `Make the most of our one life by being kind and helping others.` }
+    ];
 
-    /* --- Lesson 7-2-3: How can we learn about different worldviews? --- */
-    { lesson: "7-2-3", q: "What did Ann Taves develop to help us study worldviews?", a: "A series of six 'big questions'." },
-    { lesson: "7-2-3", q: "How do Ann Taves’ 'big questions' help us when studying worldviews?", a: "They help us learn about and fairly compare religious and non-religious worldviews." },
-    { lesson: "7-2-3", q: "Which of Ann Taves’ big questions asks about the origin of humans and the universe?", a: "Where do we come from?" },
-    { lesson: "7-2-3", q: "Which of Ann Taves’ big questions is someone answering if they say, 'I only believe things I can see and prove with evidence'?", a: "How do we know this?" },
-    { lesson: "7-2-3", q: "Which of Ann Taves’ big questions asks about our goal or purpose in life?", a: "What should we aim for?" },
-    { lesson: "7-2-3", q: "Which of Ann Taves’ big questions asks about the good and bad experiences people face in life?", a: "What is life like?" },
+    var LESSON_POOLS = {
+      '7-1-1': [
+        { q: `What is a worldview?`, a: `A person’s way of seeing, understanding, and living in the world.` },
+        { q: `Give one example of a religious worldview.`, a: `Christianity, Islam, Judaism, Hinduism, Sikhism, or Buddhism.` },
+        { q: `Give one example of a non-religious worldview.`, a: `Humanism (or atheism / agnosticism).` },
+        { q: `Does everyone have a worldview, even if they are not religious?`, a: `Yes. Everyone has a worldview.` },
+        { q: `Name one thing that can shape a person’s worldview.`, a: `Family, friends, culture, religion, or life experiences.` },
+        { q: `Why might two people from the same religion think differently?`, a: `Because each person has their own personal worldview and experiences.` }
+      ],
+      '7-1-2': [
+        { q: `What is knowledge (or a fact)?`, a: `Something that can be checked and proved with evidence.` },
+        { q: `What is a belief?`, a: `Something a person accepts as true, even if it cannot be proved with science.` },
+        { q: `Give one example of something we can know using evidence.`, a: `Water boils at 100°C (or London is the capital of the UK).` },
+        { q: `Give one example of a belief about life.`, a: `Believing that God exists (or believing in karma or life after death).` },
+        { q: `How do we test if a scientific claim is knowledge?`, a: `By using experiments, observation, and evidence.` },
+        { q: `Can a person hold a belief strongly without scientific proof?`, a: `Yes. Religious and non-religious beliefs often come from faith, values, or experience.` }
+      ],
+      '7-1-3': [
+        { q: `Which ancient Greek city did Plato come from?`, a: `Athens.` },
+        { q: `In Plato’s Cave story, what could the prisoners see on the wall?`, a: `Only shadows, not the real objects.` },
+        { q: `What did Plato say about our senses (like sight and touch)?`, a: `Our senses can trick us and only show copies, not the full truth.` },
+        { q: `According to Plato, how should we find real truth?`, a: `By using our reason and thinking carefully, not just our senses.` },
+        { q: `What did Plato call the perfect, unchanging ideas behind everything we see?`, a: `The Forms (or World of Forms).` },
+        { q: `In Plato’s Cave, what does the bright outside world stand for?`, a: `True knowledge and understanding.` }
+      ],
+      '7-1-4': [
+        { q: `Who was Aristotle’s famous teacher?`, a: `Plato.` },
+        { q: `Did Aristotle agree with Plato about a separate World of Forms?`, a: `No. Aristotle believed the real world is right here around us.` },
+        { q: `How did Aristotle say we learn about the world?`, a: `By observing things closely with our senses and collecting evidence.` },
+        { q: `What does Aristotle’s approach called “empiricism” mean?`, a: `Learning through observation, experience, and evidence.` },
+        { q: `Which school subject uses Aristotle’s method of observing and testing?`, a: `Science.` },
+        { q: `Name one big difference between Plato and Aristotle.`, a: `Plato trusted reason and invisible Forms; Aristotle trusted observing the real world.` }
+      ],
+      '7-1-5': [
+        { q: `What is an “ultimate question”?`, a: `A big question about life, meaning, or the universe with no simple answer.` },
+        { q: `Give one example of an ultimate question.`, a: `“Why are we here?”, “Does God exist?”, or “What happens when we die?”` },
+        { q: `How might someone following Plato answer an ultimate question?`, a: `By using thinking, reason, and ideas beyond what we can see.` },
+        { q: `How might someone following Aristotle answer an ultimate question?`, a: `By looking at evidence in the real world and what we can observe.` },
+        { q: `Why do people give different answers to ultimate questions?`, a: `Because people have different worldviews and weigh evidence, faith, and reason differently.` },
+        { q: `Can ultimate questions always be answered with a simple “yes” or “no”?`, a: `No. People debate them and reach different conclusions.` }
+      ],
+      '7-1-6': [
+        { q: `What is philosophy?`, a: `The study of big questions about life, truth, knowledge, and how we should live.` },
+        { q: `Which thinker told the story of the Cave?`, a: `Plato.` },
+        { q: `Which thinker focused on observing nature and gathering evidence?`, a: `Aristotle.` },
+        { q: `What is the difference between a belief and a proven fact?`, a: `A fact can be proved with evidence; a belief is held as true without needing proof.` },
+        { q: `Why is it helpful to learn about other people’s worldviews?`, a: `It helps us respect others and understand why people think and act differently.` },
+        { q: `Name two ways people try to find out what is true.`, a: `Using evidence and observation (like Aristotle), or using reason and ideas (like Plato), or faith.` }
+      ],
+      '7-1-7': [
+        { q: `In one sentence, what does “worldview” mean?`, a: `A worldview is the way a person sees, understands, and responds to the world.` },
+        { q: `Who taught that we should trust our eyes and observations to learn truth: Plato or Aristotle?`, a: `Aristotle.` },
+        { q: `What lesson does Plato’s Cave teach us about what we see?`, a: `Things are not always as they seem; we need to think deeply to find the truth.` },
+        { q: `Is “2 + 2 = 4” a belief or knowledge?`, a: `Knowledge (it can be proved).` },
+        { q: `Why might a religious person and a Humanist answer “How did the world begin?” differently?`, a: `They use different sources of truth and hold different worldviews.` },
+        { q: `What makes a question an “ultimate question”?`, a: `It is a deep question about meaning, existence, or truth that people answer in different ways.` }
+      ],
+      '7-2-1': [
+        { q: `Why is a worldview often compared to a pair of glasses (a “lens”)?`, a: `Because it shapes how we see and understand everything around us.` },
+        { q: `In the worldview tree picture, what do the “roots” stand for?`, a: `Deep beliefs, values, family, and history that shape who we are.` },
+        { q: `In the worldview tree picture, what do the “leaves” stand for?`, a: `Our everyday actions, choices, festivals, and the way we live.` },
+        { q: `What does the phrase “nobody stands nowhere” mean?`, a: `Everyone looks at the world from their own point of view and background.` },
+        { q: `Do we always notice our own worldview lens?`, a: `No. Just like wearing glasses, we often forget we are looking through it.` },
+        { q: `Can a person’s worldview change over time?`, a: `Yes. New experiences, learning, and people we meet can change our worldview.` }
+      ],
+      '7-2-2': [
+        { q: `Who wrote the “six big questions” to help us understand worldviews?`, a: `Ann Taves.` },
+        { q: `Why do we use Ann Taves’ six big questions in RE?`, a: `To compare how different religious and non-religious worldviews answer life’s biggest questions.` },
+        { q: `Which of the six big questions asks about the start of the universe and human life?`, a: `“Where do we come from?” (or “How did we get here?”)` },
+        { q: `Which of the six big questions asks how we know right from wrong?`, a: `“What is good and what is bad?” (or “How should we live?”)` },
+        { q: `Which of the six big questions asks about what happens after death?`, a: `“What happens when we die?” (or “Where are we going?”)` },
+        { q: `Do non-religious people also have answers to Ann Taves’ six big questions?`, a: `Yes. Everyone’s worldview gives answers to these big questions.` }
+      ],
+      '7-2-3': [
+        { q: `What is a festival?`, a: `A special time when people remember important events in their religion.` },
+        { q: `Who celebrates Christmas today?`, a: `Christians, and also many people with a non-religious worldview who enjoy the traditions.` },
+        { q: `Why is Christmas celebrated on 25th December?`, a: `Because an ancient winter festival was already celebrated on 25th December.` },
+        { q: `Which ancient Roman festival on 25th December celebrated the sun getting stronger?`, a: `Sol Invictus (meaning the “Unconquered Sun”).` },
+        { q: `Which ancient Roman winter festival included feasting, decorating, and giving gifts?`, a: `Saturnalia.` },
+        { q: `Why did people bring evergreen plants like holly and ivy indoors during Yule?`, a: `To bring colour and hope for spring during the dark winter months.` }
+      ],
+      '7-2-4': [
+        { q: `What colour robes did Father Christmas originally wear, and why?`, a: `Green fur-trimmed robes, to represent winter evergreens.` },
+        { q: `What do Julenisse, Sinterklaas, Father Christmas, and Santa Claus all have in common?`, a: `They all bring gifts at Christmas time.` },
+        { q: `Who was Saint Nicholas, and what was he famous for?`, a: `A Christian bishop (in modern-day Turkey) famous for secretly giving gifts to help people in need.` },
+        { q: `What important Christmas message can both Christians and non-Christians share?`, a: `Giving to people in need and showing kindness.` },
+        { q: `Why do some Sikhs help people at Christmas even though they do not celebrate it?`, a: `Because Sikhism teaches “sewa”, which means selfless service to others.` },
+        { q: `Who does the Midlands Langar Sewa Society work with to serve over 300 Christmas meals to people in need?`, a: `Network Rail.` }
+      ],
+      '7-2-5': [
+        { q: `What is an “organised worldview”?`, a: `A shared worldview with set beliefs, stories, and practices, such as a religion or Humanism.` },
+        { q: `What is a “personal worldview”?`, a: `An individual person’s own mix of beliefs, values, and ideas about life.` },
+        { q: `What is the UK Census?`, a: `A survey every 10 years asking people in the UK about their lives, including their religion or worldview.` },
+        { q: `What happened to the number of people choosing “No religion” in the England and Wales Census from 2011 to 2021?`, a: `It grew from about 25% in 2011 to about 37% in 2021.` },
+        { q: `In the 2021 England and Wales Census, which was still the largest single group?`, a: `Christian (around 46%, though lower than in 2011).` },
+        { q: `How does the UK compare to the rest of the world on religion?`, a: `Globally, most people follow a religion, while the UK has a larger share of people with no religion.` }
+      ]
+    };
 
-    /* --- Lesson 7-2-4: Where do Christmas traditions come from? --- */
-    { lesson: "7-2-4", q: "What is a special time when people remember important events in their religion?", a: "Festival." },
-    { lesson: "7-2-4", q: "What kind of worldview do people have if they celebrate Christmas without following a religion?", a: "Non-religious." },
-    { lesson: "7-2-4", q: "During Sol Invictus on 25th December, Romans lit candles and fires to celebrate the return of what?", a: "Light." },
-    { lesson: "7-2-4", q: "Which green plant did people bring indoors during Yule as a sign of life in winter?", a: "Holly (or ivy)." },
-    { lesson: "7-2-4", q: "In the Bible story, who visited the shepherds in the fields to announce the birth of Jesus?", a: "Angel (or angels)." },
-    { lesson: "7-2-4", q: "In the Bible story, which visitors brought gifts of gold, frankincense, and myrrh to Jesus?", a: "Magi (or wisemen)." },
+    var UNIT_1_LESSONS = [`7-1-1`, `7-1-2`, `7-1-3`, `7-1-4`, `7-1-5`, `7-1-6`, `7-1-7`];
+    var UNIT_2_LESSONS = [`7-2-1`, `7-2-2`, `7-2-3`, `7-2-4`, `7-2-5`];
 
-    /* --- Last Year pool: 5 per worldview --- */
-    { lesson: "Last Year", q: "What is the holy book of Christianity called?", a: "The Bible." },
-    { lesson: "Last Year", q: "Who is the central figure of Christianity?", a: "Jesus Christ." },
-    { lesson: "Last Year", q: "What event in Jesus' life is celebrated at Easter?", a: "The resurrection." },
-    { lesson: "Last Year", q: "What do Christians call the belief in one God who is Father, Son and Holy Spirit?", a: "The Trinity." },
-    { lesson: "Last Year", q: "What is a Christian place of worship called?", a: "A church." },
+    var queues = {
+      box1: [],
+      box2: [],
+      box3: []
+    };
 
-    { lesson: "Last Year", q: "What is the holy book of Islam called?", a: "The Qur'an." },
-    { lesson: "Last Year", q: "Who is seen as the final prophet in Islam?", a: "Prophet Muhammad." },
-    { lesson: "Last Year", q: "What is the Arabic word for God in Islam?", a: "Allah." },
-    { lesson: "Last Year", q: "In which holy month do Muslims fast from dawn to sunset?", a: "Ramadan." },
-    { lesson: "Last Year", q: "What is a Muslim place of worship called?", a: "A mosque." },
+    var currentItems = {
+      box1: null,
+      box2: null,
+      box3: null
+    };
 
-    { lesson: "Last Year", q: "What is the supreme spirit or soul in Hinduism called?", a: "Brahman." },
-    { lesson: "Last Year", q: "What word describes the cycle of birth, death and rebirth?", a: "Samsara (reincarnation)." },
-    { lesson: "Last Year", q: "What principle means our actions have consequences in this life or the next?", a: "Karma." },
-    { lesson: "Last Year", q: "What is the Hindu festival of lights called?", a: "Diwali." },
-    { lesson: "Last Year", q: "What is a Hindu place of worship called?", a: "A mandir (temple). Some Hindus also worship at a home shrine." },
+    var timerSeconds = 300;
+    var timerInterval = null;
+    var isRunning = false;
 
-    { lesson: "Last Year", q: "Who founded Buddhism after reaching enlightenment?", a: "Siddhartha Gautama, the Buddha." },
-    { lesson: "Last Year", q: "What are the Buddha's core teachings on how to end suffering called?", a: "The Four Noble Truths." },
-    { lesson: "Last Year", q: "What is the Buddhist path between luxury and hardship called?", a: "The Middle Way." },
-    { lesson: "Last Year", q: "What is the state of ultimate peace and freedom from suffering that Buddhists aim for?", a: "Nirvana." },
-    { lesson: "Last Year", q: "Where do Buddhists meditate and worship?", a: "A temple, monastery or vihara." },
-
-    { lesson: "Last Year", q: "Who was the founder and first Guru of Sikhism?", a: "Guru Nanak." },
-    { lesson: "Last Year", q: "What is the holy scripture of Sikhism called?", a: "The Guru Granth Sahib." },
-    { lesson: "Last Year", q: "What is the Sikh community kitchen called, where everyone eats together for free?", a: "The langar." },
-    { lesson: "Last Year", q: "What are the five symbols of faith worn by initiated Sikhs called?", a: "The Five Ks." },
-    { lesson: "Last Year", q: "What is a Sikh place of worship called?", a: "A gurdwara." },
-
-    { lesson: "Last Year", q: "What is the holy book of Judaism called?", a: "The Torah." },
-    { lesson: "Last Year", q: "Who made the covenant with God and is seen as the father of Judaism?", a: "Abraham." },
-    { lesson: "Last Year", q: "What is the weekly day of rest, from Friday evening to Saturday evening, called?", a: "Shabbat." },
-    { lesson: "Last Year", q: "Which festival remembers the Israelites being freed from slavery in Egypt?", a: "Passover (Pesach)." },
-    { lesson: "Last Year", q: "What is a Jewish place of worship called?", a: "A synagogue." },
-
-    { lesson: "Last Year", q: "Do Humanists believe in a god or higher power?", a: "No. Humanism is a non-religious worldview." },
-    { lesson: "Last Year", q: "Where do Humanists believe our morals come from?", a: "Empathy, reason and human experience." },
-    { lesson: "Last Year", q: "What do Humanists think we should focus on, since this is the only life we have?", a: "Making this life matter and helping others." },
-    { lesson: "Last Year", q: "How do Humanists prefer to test claims about the world?", a: "Using evidence and reason rather than faith." },
-    { lesson: "Last Year", q: "What do Humanists use instead of religious rules to make moral decisions?", a: "Empathy and personal responsibility." }
-  ];
-
-  /* ---------------- Lesson order (add new lessons here) ---------------- */
-  const LESSON_ORDER = ["7-1-1", "7-1-2", "7-1-3", "7-1-4", "7-1-5", "7-1-6", "7-2-1", "7-2-2", "7-2-3", "7-2-4"];
-
-  /* ---------------- State ---------------- */
-  const state = {
-    box1: { questions: [], index: 0, revealed: false },
-    box2: { questions: [], index: 0, revealed: false },
-    box3: { questions: [], index: 0, revealed: false }
-  };
-
-  const BOX_LABELS = {
-    box1: '1. Last lesson',
-    box2: '2. Last term',
-    box3: '3. Last year'
-  };
-
-  function shuffle(array) {
-    const arr = array.slice();
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+    function getOrdinalSuffix(day) {
+      if (day >= 11 && day <= 13) return `th`;
+      var lastDigit = day % 10;
+      if (lastDigit === 1) return `st`;
+      if (lastDigit === 2) return `nd`;
+      if (lastDigit === 3) return `rd`;
+      return `th`;
     }
-    return arr;
-  }
 
-  const byLesson = (code) => questionData.filter(q => q.lesson === code);
-
-  function initBoxes() {
-    const current = document.getElementById('currentLessonSelect').value;
-    const pos = LESSON_ORDER.indexOf(current);
-
-    const prevLesson = pos > 0 ? LESSON_ORDER[pos - 1] : null;
-    const currentTermPrefix = current.split('-').slice(0, 2).join('-');
-    const prevTermPrefix = currentTermPrefix === '7-2' ? '7-1' : null;
-
-    /* Box 1: the lesson immediately before this one (shuffled) */
-    state.box1.questions = shuffle(prevLesson ? byLesson(prevLesson) : byLesson('Last Year'));
-
-    /* Box 2: questions from last term only (falls back to Last Year during Term 1) */
-    const lastTermQuestions = prevTermPrefix
-      ? questionData.filter(q => q.lesson.startsWith(prevTermPrefix + '-'))
-      : [];
-
-    state.box2.questions = shuffle(
-      lastTermQuestions.length ? lastTermQuestions : byLesson('Last Year')
-    );
-
-    /* Box 3: last year's religions and Humanism (shuffled across all traditions) */
-    state.box3.questions = shuffle(byLesson('Last Year'));
-
-    ['box1', 'box2', 'box3'].forEach(id => {
-      state[id].index = 0;
-      state[id].revealed = false;
-      renderBox(id);
-    });
-
-    renderPrintArea();
-  }
-
-  function renderBox(boxId) {
-    const s = state[boxId];
-    const qEl = document.getElementById('q-' + boxId);
-    const aEl = document.getElementById('a-' + boxId);
-    const ans = document.getElementById('ans-container-' + boxId);
-    const btn = document.getElementById('btn-reveal-' + boxId);
-
-    if (!s.questions.length) {
-      qEl.textContent = 'No questions available.';
-      aEl.textContent = '';
-      ans.classList.remove('show');
-      return;
+    function formatUkDate(dateObj) {
+      var days = [`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`];
+      var months = [
+        `January`, `February`, `March`, `April`, `May`, `June`,
+        `July`, `August`, `September`, `October`, `November`, `December`
+      ];
+      var dayName = days[dateObj.getDay()];
+      var dayNum = dateObj.getDate();
+      var monthName = months[dateObj.getMonth()];
+      return dayName + ` ` + dayNum + getOrdinalSuffix(dayNum) + ` ` + monthName;
     }
 
-    const item = s.questions[s.index];
-    qEl.textContent = item.q;
-    aEl.textContent = item.a;
-    ans.classList.toggle('show', s.revealed);
-    btn.textContent = s.revealed ? 'Hide answer' : 'Reveal answer';
-  }
+    function renderDate() {
+      var formatted = formatUkDate(new Date());
+      var screenDate = document.getElementById(`dateDisplay`);
+      var printDate1 = document.getElementById(`pdate-1`);
+      var printDate2 = document.getElementById(`pdate-2`);
+      if (screenDate) screenDate.textContent = formatted;
+      if (printDate1) printDate1.textContent = formatted;
+      if (printDate2) printDate2.textContent = formatted;
+    }
 
-  function toggleAnswer(boxId) {
-    state[boxId].revealed = !state[boxId].revealed;
-    renderBox(boxId);
-  }
-
-  function nextQuestion(boxId) {
-    const s = state[boxId];
-    if (!s.questions.length) return;
-    if (s.index + 1 >= s.questions.length) {
-      const lastItem = s.questions[s.index];
-      s.questions = shuffle(s.questions);
-      if (s.questions.length > 1 && s.questions[0] === lastItem) {
-        [s.questions[0], s.questions[1]] = [s.questions[1], s.questions[0]];
+    function shuffleArray(list) {
+      var copy = list.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
       }
-      s.index = 0;
-    } else {
-      s.index++;
+      return copy;
     }
-    s.revealed = false;
-    renderBox(boxId);
-    renderPrintArea();
-  }
 
-  /* ---------------- Print copies: always two per A4 side ---------------- */
-  function escapeHTML(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-  }
-
-  function buildSheet() {
-    const date = document.getElementById('dateDisplay').textContent;
-    const cards = ['box1', 'box2', 'box3'].map(id => {
-      const s = state[id];
-      const item = s.questions[s.index];
-      const question = item ? escapeHTML(item.q) : '';
-      return '<div class="pcard">' +
-               '<h2>' + BOX_LABELS[id] + '</h2>' +
-               '<p class="pq">' + question + '</p>' +
-               '<div class="pwrite"></div>' +
-             '</div>';
-    }).join('');
-
-    return '<div class="psheet">' +
-             '<div class="phead"><h1>Do Now</h1><span class="pdate">' + date + '</span></div>' +
-             '<div class="pboxes">' + cards + '</div>' +
-           '</div>';
-  }
-
-  function renderPrintArea() {
-    document.getElementById('printArea').innerHTML = buildSheet() + buildSheet();
-  }
-
-  /* ---------------- Date ---------------- */
-  function ordinal(n) {
-    if (n > 3 && n < 21) return n + 'th';
-    switch (n % 10) {
-      case 1: return n + 'st';
-      case 2: return n + 'nd';
-      case 3: return n + 'rd';
-      default: return n + 'th';
+    function collectPool(lessonKeys) {
+      var combined = [];
+      for (var i = 0; i < lessonKeys.length; i++) {
+        var items = LESSON_POOLS[lessonKeys[i]];
+        if (items && items.length > 0) {
+          for (var j = 0; j < items.length; j++) {
+            combined.push(items[j]);
+          }
+        }
+      }
+      return combined;
     }
-  }
-  (function setDate() {
-    const now = new Date();
-    const weekday = now.toLocaleDateString('en-GB', { weekday: 'long' });
-    const month = now.toLocaleDateString('en-GB', { month: 'long' });
-    document.getElementById('dateDisplay').textContent =
-      weekday + ' ' + ordinal(now.getDate()) + ' ' + month;
-  })();
 
-  /* ---------------- Timer ---------------- */
-  let timeLeft = 300;
-  let timerId = null;
+    function getPoolForBox(boxId, lessonCode) {
+      if (boxId === `box3`) {
+        return LAST_YEAR_POOL.slice();
+      }
 
-  function updateTimerDisplay() {
-    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-    const s = String(timeLeft % 60).padStart(2, '0');
-    document.getElementById('timerDisplay').textContent = m + ':' + s;
-  }
+      if (lessonCode === `7-1-1`) {
+        return LAST_YEAR_POOL.slice();
+      }
 
-  function startTimer() {
-    if (timerId !== null) return;
-    timerId = setInterval(() => {
-      if (timeLeft > 0) {
-        timeLeft--;
-        updateTimerDisplay();
+      var idx = LESSON_ORDER.indexOf(lessonCode);
+      var unitNum = Number(lessonCode.split(`-`)[1]);
+
+      if (boxId === `box1`) {
+        if (idx > 0) {
+          var prevCode = LESSON_ORDER[idx - 1];
+          if (LESSON_POOLS[prevCode] && LESSON_POOLS[prevCode].length > 0) {
+            return LESSON_POOLS[prevCode].slice();
+          }
+          for (var back = idx - 1; back >= 0; back--) {
+            var candidate = LESSON_ORDER[back];
+            if (LESSON_POOLS[candidate] && LESSON_POOLS[candidate].length > 0) {
+              if (unitNum >= 3) {
+                return collectPool(UNIT_2_LESSONS);
+              }
+              return LESSON_POOLS[candidate].slice();
+            }
+          }
+        }
+        return LAST_YEAR_POOL.slice();
+      }
+
+      // box2: Last term
+      if (unitNum === 1) {
+        var priorTerm1 = [];
+        for (var t = 0; t < idx; t++) {
+          priorTerm1.push(LESSON_ORDER[t]);
+        }
+        var t1Pool = collectPool(priorTerm1);
+        return t1Pool.length > 0 ? t1Pool : LAST_YEAR_POOL.slice();
+      }
+
+      if (unitNum === 2) {
+        return collectPool(UNIT_1_LESSONS);
+      }
+
+      // Term 3 or Term 4: prior unit (Term 2 has questions)
+      var u2Pool = collectPool(UNIT_2_LESSONS);
+      return u2Pool.length > 0 ? u2Pool : collectPool(UNIT_1_LESSONS);
+    }
+
+    function drawFromBox(boxId, lessonCode, avoidTexts) {
+      var pool = getPoolForBox(boxId, lessonCode);
+      if (queues[boxId].length === 0) {
+        queues[boxId] = shuffleArray(pool);
+      }
+
+      if (avoidTexts && avoidTexts.length > 0 && queues[boxId].length > 1) {
+        var nonDupIdx = -1;
+        for (var i = 0; i < queues[boxId].length; i++) {
+          if (avoidTexts.indexOf(queues[boxId][i].q) === -1) {
+            nonDupIdx = i;
+            break;
+          }
+        }
+        if (nonDupIdx > 0) {
+          var picked = queues[boxId].splice(nonDupIdx, 1)[0];
+          return picked;
+        }
+      }
+
+      var item = queues[boxId].shift();
+      if (!item) {
+        queues[boxId] = shuffleArray(pool);
+        item = queues[boxId].shift();
+      }
+      return item;
+    }
+
+    function hideAnswer(boxId) {
+      var ansContainer = document.getElementById(`ans-container-` + boxId);
+      var btnReveal = document.getElementById(`btn-reveal-` + boxId);
+      if (ansContainer) ansContainer.classList.remove(`show`);
+      if (btnReveal) btnReveal.textContent = `Reveal answer`;
+    }
+
+    function renderBox(boxId, item) {
+      currentItems[boxId] = item;
+      var qEl = document.getElementById(`q-` + boxId);
+      var aEl = document.getElementById(`a-` + boxId);
+      var pq1 = document.getElementById(`pq-1-` + boxId);
+      var pq2 = document.getElementById(`pq-2-` + boxId);
+
+      if (qEl) qEl.textContent = item.q;
+      if (aEl) aEl.textContent = item.a;
+      if (pq1) pq1.textContent = item.q;
+      if (pq2) pq2.textContent = item.q;
+
+      hideAnswer(boxId);
+    }
+
+    function loadAllBoxes(lessonCode) {
+      queues.box1 = [];
+      queues.box2 = [];
+      queues.box3 = [];
+
+      var used = [];
+      var item1 = drawFromBox(`box1`, lessonCode, used);
+      if (item1) {
+        used.push(item1.q);
+        renderBox(`box1`, item1);
+      }
+
+      var item2 = drawFromBox(`box2`, lessonCode, used);
+      if (item2) {
+        used.push(item2.q);
+        renderBox(`box2`, item2);
+      }
+
+      var item3 = drawFromBox(`box3`, lessonCode, used);
+      if (item3) {
+        renderBox(`box3`, item3);
+      }
+    }
+
+    function nextQuestion(boxId) {
+      var selectEl = document.getElementById(`lessonSelect`);
+      var lessonCode = selectEl ? selectEl.value : `7-2-4`;
+      var avoid = [];
+      var current = currentItems[boxId];
+      if (current) avoid.push(current.q);
+      var nextItem = drawFromBox(boxId, lessonCode, avoid);
+      if (nextItem) {
+        renderBox(boxId, nextItem);
+      }
+    }
+
+    function toggleAnswer(boxId) {
+      var ansContainer = document.getElementById(`ans-container-` + boxId);
+      var btnReveal = document.getElementById(`btn-reveal-` + boxId);
+      if (!ansContainer || !btnReveal) return;
+
+      var isShowing = ansContainer.classList.contains(`show`);
+      if (isShowing) {
+        ansContainer.classList.remove(`show`);
+        btnReveal.textContent = `Reveal answer`;
       } else {
-        clearInterval(timerId);
-        timerId = null;
+        ansContainer.classList.add(`show`);
+        btnReveal.textContent = `Hide answer`;
       }
-    }, 1000);
-  }
+    }
 
-  function resetTimer() {
-    clearInterval(timerId);
-    timerId = null;
-    timeLeft = 300;
-    updateTimerDisplay();
-  }
+    function updateTimerDisplay() {
+      var el = document.getElementById(`timerDisplay`);
+      if (!el) return;
+      var mins = Math.floor(timerSeconds / 60);
+      var secs = timerSeconds % 60;
+      var minsStr = mins < 10 ? `0` + mins : String(mins);
+      var secsStr = secs < 10 ? `0` + secs : String(secs);
+      el.textContent = minsStr + `:` + secsStr;
+      if (timerSeconds === 0) {
+        el.classList.add(`is-done`);
+      } else {
+        el.classList.remove(`is-done`);
+      }
+    }
 
-  updateTimerDisplay();
-  initBoxes();
+    function toggleTimer() {
+      var btnStart = document.getElementById(`btnStartTimer`);
+      if (!btnStart) return;
 
-  /* Rebuild the print copies just before printing, in case the browser
-     did not pick up a state change made in the last click. */
-  window.addEventListener('beforeprint', renderPrintArea);
-  if (window.matchMedia) {
-    window.matchMedia('print').addEventListener('change', renderPrintArea);
-  }
-</script>
+      if (isRunning) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isRunning = false;
+        btnStart.textContent = `Start`;
+        return;
+      }
+
+      if (timerSeconds === 0) {
+        timerSeconds = 300;
+        updateTimerDisplay();
+      }
+
+      isRunning = true;
+      btnStart.textContent = `Pause`;
+      timerInterval = setInterval(function () {
+        if (timerSeconds > 0) {
+          timerSeconds -= 1;
+          updateTimerDisplay();
+        }
+        if (timerSeconds === 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          isRunning = false;
+          var startBtn = document.getElementById(`btnStartTimer`);
+          if (startBtn) startBtn.textContent = `Start`;
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isRunning = false;
+      timerSeconds = 300;
+      updateTimerDisplay();
+      var btnStart = document.getElementById(`btnStartTimer`);
+      if (btnStart) btnStart.textContent = `Start`;
+    }
+
+    function printHandout() {
+      window.print();
+    }
+
+    async function saveLessonState(lessonCode) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({ currentLesson: lessonCode });
+        } catch (err) {
+          // Ignore persistence errors when running standalone
+        }
+      }
+    }
+
+    function onLessonChange(lessonCode) {
+      loadAllBoxes(lessonCode);
+      saveLessonState(lessonCode);
+    }
+
+    async function initApp() {
+      renderDate();
+      updateTimerDisplay();
+
+      var selectEl = document.getElementById(`lessonSelect`);
+      var initialLesson = selectEl ? selectEl.value : `7-2-4`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.currentLesson && LESSON_ORDER.indexOf(saved.currentLesson) !== -1) {
+            initialLesson = saved.currentLesson;
+            if (selectEl) selectEl.value = initialLesson;
+          }
+        } catch (err) {
+          // Fall back to default lesson
+        }
+      }
+
+      loadAllBoxes(initialLesson);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
 </body>
 </html>
